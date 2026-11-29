@@ -1,0 +1,69 @@
+# Anomaly Detection and Forecasting
+
+## Goal
+
+Detect injected anomalies and forecast resources, using only statistical methods in PromQL.
+
+## Setup
+
+tbd.
+
+## Anomalies
+
+**Point anomaly**
+
+A single value, spike or drop, that deviates strongly from the recent baseline. It counts as an anomaly when the absolute Z-Score exceeds 3.
+
+`Z-Score = ( current value - baseline ) / standard deviation`
+
+```
+abs((x - avg_over_time(x[1h])) / stddev_over_time(x[1h])) > 3
+```
+
+**Contextual anomaly**
+
+A value that is normal in general but unusual for the time it occurs, such as peak traffic at night.
+
+`Z-Score = ( current value - same time yesterday ) / standard deviation at that time`
+
+```
+(x - avg_over_time(x[1h] offset 1d)) / stddev_over_time(x[1h] offset 1d)
+```
+
+**Collective anomaly (Trend)**
+
+A sequence of values that is anomalous as a whole, although no single point stands out. Here detected as a slow drift, such as a memory leak, through its slope.
+
+`Z-Score = ( current slope - baseline slope ) / standard deviation of the slope`
+
+```
+(deriv(x[1h]) - avg_over_time(deriv(x[1h])[1d:5m])) / stddev_over_time(deriv(x[1h])[1d:5m])
+```
+
+## Forecasts
+
+**Fill level**
+
+A linear regression over the recent fill level, extended into the future. It fires when the free space is predicted to run out within 24 hours.
+
+`Prediction = current level + slope × time ahead`
+
+```
+predict_linear(node_filesystem_avail_bytes{fstype!="tmpfs"}[6h], 24 * 3600) < 0
+```
+
+**Request rate prediction**
+
+A seasonal forecast that takes the rate at the same time last week, one hour ahead, and scales it by the growth since then. The result shown now is the prediction for one hour from now.
+
+`Prediction = value 167h ago × ( average last 24h / average same 24h last week )`
+
+```
+x offset 167h * (avg_over_time(x[1d]) / avg_over_time(x[1d] offset 1w))
+```
+
+
+## References
+
+- V. Chandola, A. Banerjee, V. Kumar. *Anomaly Detection: A Survey*. ACM Computing Surveys 41(3), Article 15, 2009. [doi:10.1145/1541880.1541882](https://doi.org/10.1145/1541880.1541882). Defines point, contextual and collective anomalies.
+- Prometheus. *Query functions*. [prometheus.io/docs/prometheus/latest/querying/functions](https://prometheus.io/docs/prometheus/latest/querying/functions/). Documents `avg_over_time`, `stddev_over_time`, `deriv` and `predict_linear`.
