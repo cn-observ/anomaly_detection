@@ -54,12 +54,12 @@ predict_linear(node_filesystem_avail_bytes{fstype!="tmpfs"}[6h], 24 * 3600) < 0
 
 **Request rate prediction**
 
-A seasonal forecast that takes the rate at the same time last week, one hour ahead, and scales it by the growth since then. The result shown now is the prediction for one hour from now.
+A seasonal forecast that takes the rate at the same time yesterday, one hour ahead, and scales it by the change since then. The result shown now is the prediction for one hour from now. It needs a little more than one day of data.
 
-`Prediction = value 167h ago × ( average last 24h / average same 24h last week )`
+`Prediction = value 23h ago × ( average last 6h / average same 6h yesterday )`
 
 ```
-x offset 167h * (avg_over_time(x[1d]) / avg_over_time(x[1d] offset 1w))
+x offset 23h * (avg_over_time(x[6h]) / avg_over_time(x[6h] offset 1d))
 ```
 
 
