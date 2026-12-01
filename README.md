@@ -66,6 +66,15 @@ A seasonal forecast that takes the rate at the same time yesterday, one hour ahe
 x offset 23h * (avg_over_time(x[6h]) / avg_over_time(x[6h] offset 1d))
 ```
 
+## Functions
+
+- `x[1h]`: Range selector. All samples of `x` from the last hour.
+- `avg_over_time(x[1h])`: Mean of all samples in the range. Used as the baseline.
+- `stddev_over_time(x[1h])`: Standard deviation of all samples in the range. It shows how strongly the values usually spread around the mean.
+- `abs(v)`: Absolute value. Turns negative values positive, so spikes and drops count alike.
+- `offset 1d`: Shifts the query into the past, here by one day.
+- `deriv(x[1h])`: Slope per second, from a linear regression over the range. Positive means rising, negative means falling.
+- `predict_linear(x[6h], t)`: Value in `t` seconds, from a linear regression over the range.
 
 ## References
 
