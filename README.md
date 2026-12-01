@@ -22,9 +22,9 @@ abs((x - avg_over_time(x[1h])) / stddev_over_time(x[1h])) > 3
 
 **Contextual anomaly**
 
-A value that is normal in general but unusual for the time it occurs, such as peak traffic at night.
+A value that is normal in general but unusual for the time it occurs, such as peak traffic at night. It counts as an anomaly when the absolute Z-Score exceeds 3.
 
-`Z-Score = ( current value - same time yesterday ) / standard deviation at that time`
+`Z-Score = ( current value - average same hour yesterday ) / standard deviation same hour yesterday`
 
 ```
 (x - avg_over_time(x[1h] offset 1d)) / stddev_over_time(x[1h] offset 1d)
@@ -32,7 +32,7 @@ A value that is normal in general but unusual for the time it occurs, such as pe
 
 **Collective anomaly (Trend)**
 
-A sequence of values that is anomalous as a whole, although no single point stands out. Here detected as a slow drift, such as a memory leak, through its slope.
+A sequence of values that is anomalous as a whole, although no single point stands out. Here detected as a slow drift, such as a memory leak, through its slope. It counts as an anomaly when the absolute Z-Score exceeds 3.
 
 `Z-Score = ( current slope - baseline slope ) / standard deviation of the slope`
 
@@ -44,12 +44,16 @@ A sequence of values that is anomalous as a whole, although no single point stan
 
 **Fill level**
 
-A linear regression over the recent fill level, extended into the future. It fires when the free space is predicted to run out within 24 hours.
+A linear regression over the recent fill level, extended 24 hours and 7 days into the future. Once a prediction reaches the capacity, the storage runs full within that time.
 
-`Prediction = current level + slope × time ahead`
+`Prediction = regression value now + slope × time ahead`
 
 ```
-predict_linear(node_filesystem_avail_bytes{fstype!="tmpfs"}[6h], 24 * 3600) < 0
+predict_linear(x[6h], 24 * 3600)
+```
+
+```
+predict_linear(x[1d], 7 * 24 * 3600)
 ```
 
 **Request rate prediction**
