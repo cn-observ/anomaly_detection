@@ -4,44 +4,84 @@
 
 Detect injected anomalies and forecast resources, using only statistical methods in PromQL.
 
-## Setup
+## Recording rules
 
-tbd.
+```yaml
+# Total requests per second of the loadsim server.
+- record: namespace:loadsim_requests:rate5m
+  expr: sum by (namespace) (rate(loadsim_requests_total[5m]))
+# Memory in use per container in bytes.
+- record: namespace_container:container_memory_working_set_bytes:max
+  expr: max by (namespace, container) (container_memory_working_set_bytes{container!=""})
+# Size of the loadsim data file in bytes.
+- record: namespace:loadsim_data_bytes:max
+  expr: max by (namespace) (loadsim_data_bytes)
+```
 
 ## Anomalies
 
 **Point anomaly**
 
-A single value, spike or drop, that deviates strongly from the recent baseline. It counts as an anomaly when the absolute Z-Score exceeds 3.
+A single value, spike or drop, that deviates strongly from the recent baseline. The baseline is the linear trend over the last hour. The gap is relative, so it means the same at night and at peak load. The standard deviation comes from the six hours before the last ten minutes, so a sudden anomaly does not hide itself. It counts as an anomaly when the absolute Z-Score exceeds 3.
 
-`Z-Score = ( current value - baseline ) / standard deviation`
+`Z-Score = ( current value / baseline - 1 ) / standard deviation`
 
-```
-r = x - predict_linear(x[1h], 0)
-r / stddev_over_time(r[1h:1m])
+```promql
+(
+  namespace:loadsim_requests:rate5m
+  /
+  predict_linear(namespace:loadsim_requests:rate5m[1h], 0)
+  - 1
+)
+/
+stddev_over_time(
+  (
+    namespace:loadsim_requests:rate5m
+    /
+    predict_linear(namespace:loadsim_requests:rate5m[1h], 0)
+    - 1
+  )[6h:1m] offset 10m
+)
 ```
 
 **Contextual anomaly**
 
-A value that is normal in general but unusual for the time it occurs, such as peak traffic at night. It counts as an anomaly when the absolute Z-Score exceeds 3.
+A value that is normal in general but unusual for the time it occurs, such as peak traffic at night. The current value, averaged over 15 minutes, is compared with the hour around the same time yesterday. The gap is relative, and the standard deviation comes from the day before, so a long anomaly does not hide itself. It counts as an anomaly when the absolute Z-Score exceeds 3. It needs about three days of data.
 
-`Z-Score = ( current value - expected value at this time ) / standard deviation`
+`Z-Score = ( current value / value same time yesterday - 1 ) / standard deviation`
 
-```
-r = x - forecast
-r / stddev_over_time(r[1d:5m])
+```promql
+(
+  avg_over_time(namespace:loadsim_requests:rate5m[15m])
+  /
+  avg_over_time(namespace:loadsim_requests:rate5m[1h] offset 23h30m)
+  - 1
+)
+/
+stddev_over_time(
+  (
+    avg_over_time(namespace:loadsim_requests:rate5m[15m])
+    /
+    avg_over_time(namespace:loadsim_requests:rate5m[1h] offset 23h30m)
+    - 1
+  )[1d:5m] offset 1d
+)
 ```
 
 **Collective anomaly (Trend)**
 
-A sequence of values that is anomalous as a whole, although no single point stands out. Here detected as a slow drift, such as a memory leak, through its slope. It counts as an anomaly when the absolute Z-Score exceeds 3.
+A sequence of values that is anomalous as a whole, although no single point stands out. Here detected as a slow drift, such as a memory leak, through its slope. It counts as an anomaly when the absolute Z-Score exceeds 3. A restart drops the memory, which lowers the sensitivity for one day.
 
 `Z-Score = ( current slope - baseline slope ) / standard deviation of the slope`
 
-```
-m = quantile_over_time(0.5, x[15m])
-s = deriv(m[1h]) unless on() (time() - max(kube_pod_container_state_started) < 3600)
-(s - avg_over_time(s[3d:5m])) / stddev_over_time(s[3d:5m])
+```promql
+(
+  deriv(namespace_container:container_memory_working_set_bytes:max{namespace="loadsim", container="server"}[1h])
+  -
+  avg_over_time(deriv(namespace_container:container_memory_working_set_bytes:max{namespace="loadsim", container="server"}[1h])[1d:5m])
+)
+/
+stddev_over_time(deriv(namespace_container:container_memory_working_set_bytes:max{namespace="loadsim", container="server"}[1h])[1d:5m])
 ```
 
 ## Forecasts
@@ -52,12 +92,12 @@ A linear regression over the recent fill level, extended 24 hours and 7 days int
 
 `Prediction = regression value now + slope × time ahead`
 
-```
-predict_linear(x[1d], 24 * 3600)
+```promql
+predict_linear(namespace:loadsim_data_bytes:max[1d], 24 * 3600)
 ```
 
-```
-predict_linear(x[3d], 7 * 24 * 3600)
+```promql
+predict_linear(namespace:loadsim_data_bytes:max[3d], 7 * 24 * 3600)
 ```
 
 **Time until full**
@@ -66,41 +106,34 @@ The time until the fill level reaches the capacity at the current growth rate.
 
 `Time until full = ( capacity - fill level now ) / slope`
 
-```
-(capacity - x) / deriv(x[1d])
+```promql
+(
+  max by (namespace) (loadsim_data_capacity_bytes)
+  -
+  namespace:loadsim_data_bytes:max
+)
+/
+deriv(namespace:loadsim_data_bytes:max[1d])
 ```
 
 **Request rate forecast**
 
-A seasonal forecast that takes the rate at the same time on each of the last three days, scales each by the change since then, and uses the median. It needs a little more than one day of data and uses up to three days.
+The rate at the same time yesterday, scaled by how busy the last six hours were compared with the same six hours yesterday. The scaling only uses data up to one hour before, so the forecast could have been made one hour in advance. It needs a little more than one day of data.
 
-`Forecast = median over n = 1..3 of ( value same time n days ago × ( average last 6h / average same 6h n days ago ) )`
+`Forecast = value same time yesterday × ( average last 6h / average same 6h yesterday )`
 
-```
-f(n) = x offset nd * (avg_over_time(x[6h] offset 1h) / avg_over_time(x[6h] offset (n * 24 + 1)h))
-quantile without (day) (0.5,
-  label_replace(f(1), "day", "1", "", "")
-  or label_replace(f(2), "day", "2", "", "")
-  or label_replace(f(3), "day", "3", "", "")
+```promql
+namespace:loadsim_requests:rate5m offset 1d
+*
+(
+  avg_over_time(namespace:loadsim_requests:rate5m[6h] offset 1h)
+  /
+  avg_over_time(namespace:loadsim_requests:rate5m[6h] offset 25h)
 )
 ```
-
-## Functions
-
-- `x[1h]`: Range selector. All samples of `x` from the last hour.
-- `avg_over_time(x[1h])`: Mean of all samples in the range. Used as the baseline.
-- `stddev_over_time(x[1h])`: Standard deviation of all samples in the range. It shows how strongly the values usually spread around the mean.
-- `quantile_over_time(0.5, x[15m])`: Median of all samples in the range. Unlike the mean it ignores single outliers.
-- `offset 1d`: Shifts the query into the past, here by one day.
-- `deriv(x[1h])`: Slope per second, from a linear regression over the range. Positive means rising, negative means falling.
-- `predict_linear(x[6h], t)`: Value in `t` seconds, from a linear regression over the range. With `t = 0` it is the value of the regression line now.
-- `r[1d:5m]`: Subquery. Evaluates the expression `r` every 5 minutes over the last day, so that `_over_time` functions can work on a computed expression.
-- `a unless on() b`: Drops all results of `a` as soon as `b` returns anything.
-- `label_replace(v, "day", "1", "", "")`: Adds the label `day="1"` to every series of `v`, so that series from different offsets can be told apart.
-- `a or b`: All series of `a`, plus the series of `b` that have no match in `a`.
-- `quantile without (day) (0.5, v)`: Median across the series of `v` that differ only in the label `day`.
 
 ## References
 
 - V. Chandola, A. Banerjee, V. Kumar. *Anomaly Detection: A Survey*. ACM Computing Surveys 41(3), Article 15, 2009. [doi:10.1145/1541880.1541882](https://doi.org/10.1145/1541880.1541882). Defines point, contextual and collective anomalies.
-- Prometheus. *Query functions*. [prometheus.io/docs/prometheus/latest/querying/functions](https://prometheus.io/docs/prometheus/latest/querying/functions/). Documents `avg_over_time`, `stddev_over_time`, `quantile_over_time`, `deriv` and `predict_linear`.
+- Prometheus. *Query functions*. [prometheus.io/docs/prometheus/latest/querying/functions](https://prometheus.io/docs/prometheus/latest/querying/functions/). Documents `avg_over_time`, `stddev_over_time`, `deriv` and `predict_linear`.
+- R. J. Hyndman, G. Athanasopoulos. *Forecasting: Principles and Practice*. 3rd edition, OTexts, 2021. [otexts.com/fpp3](https://otexts.com/fpp3/). Describes the seasonal naive method the request rate forecast builds on.
