@@ -132,6 +132,23 @@ namespace:loadsim_requests:rate5m offset 1d
 )
 ```
 
+## Injections
+
+### Point Anomaly Injection
+
+Increase replicas of loadgen `e` from 1 to 3 for 10 minutes.
+
+Time start: 3.12. 04:01 PM argo sync
+Time end: 3.12 4:11 PM argo sync
+
+### Contextual Anomaly Injection
+
+Increase replicas of loadgen `a` by 1 every 30 minutes, from 1 to 4.
+
+Time start step 1 (a: 2): 3.12 17:02
+Time start step 2 (a: 3): 3.12 17:52
+Time start step 3 (a: 4): 3.12 18:29
+
 ## References
 
 - V. Chandola, A. Banerjee, V. Kumar. *Anomaly Detection: A Survey*. ACM Computing Surveys 41(3), Article 15, 2009. [doi:10.1145/1541880.1541882](https://doi.org/10.1145/1541880.1541882). Defines point, contextual and collective anomalies.
