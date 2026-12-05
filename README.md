@@ -80,13 +80,13 @@ If a collection of related data instances is anomalous with respect to the entir
 (
   deriv(namespace_container:container_memory_working_set_bytes:max{namespace="loadsim", container="server"}[1h])
   -
-  avg_over_time(deriv(namespace_container:container_memory_working_set_bytes:max{namespace="loadsim", container="server"}[1h])[1d:5m])
+  avg_over_time(deriv(namespace_container:container_memory_working_set_bytes:max{namespace="loadsim", container="server"}[1h])[1d:5m] offset 1d)
 )
 /
-stddev_over_time(deriv(namespace_container:container_memory_working_set_bytes:max{namespace="loadsim", container="server"}[1h])[1d:5m])
+stddev_over_time(deriv(namespace_container:container_memory_working_set_bytes:max{namespace="loadsim", container="server"}[1h])[1d:5m] offset 1d)
 ```
 
-The collection is the memory of the last hour, summed up by its slope. A slow drift such as a memory leak gives a slope that is unusual compared with the slopes of the last day. A restart drops the memory, which lowers the sensitivity for one day.
+The collection is the memory of the last hour, summed up by its slope. A slow drift such as a memory leak gives a slope that is unusual compared with the slopes of the day before. The day before is used instead of the last day, so a long leak does not hide itself. A restart drops the memory, which lowers the sensitivity for one day, starting one day after the restart.
 
 ## Forecasts
 
@@ -158,6 +158,14 @@ Increase replicas of loadgen `a` by 1 every 30 minutes, from 1 to 4.
 Time start step 1 (a: 2): 3.12 17:02
 Time start step 2 (a: 3): 3.12 17:52
 Time start step 3 (a: 4): 3.12 18:29
+
+### Memory
+
+Set a memory leak of 128 bytes per request on the server through the admin endpoint.
+
+Time start: 5.12 16:22
+Time edit: 5.12 18:16 Reduced to 32 bytes per request
+
 
 ## References
 
