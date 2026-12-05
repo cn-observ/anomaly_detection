@@ -205,8 +205,8 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "namespace:loadsim_requests:rate5m offset 1d\n*\n(\n  avg_over_time(namespace:loadsim_requests:rate5m[6h] offset 1h)\n  /\n  avg_over_time(namespace:loadsim_requests:rate5m[6h] offset 25h)\n)",
-                        "legendFormat": "forecast: yesterday × (last 6h / same 6h yesterday)",
+                        "expr": "quantile_over_time(0.5, namespace:loadsim_requests:rate5m[1h] offset 23h30m)\n*\n(\n  avg_over_time(namespace:loadsim_requests:rate5m[6h] offset 1h)\n  /\n  avg_over_time(namespace:loadsim_requests:rate5m[6h] offset 25h)\n)",
+                        "legendFormat": "forecast: median yesterday × (last 6h / same 6h yesterday)",
                         "range": true
                       },
                       "version": "v0"

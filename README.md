@@ -131,7 +131,7 @@ We set each forecast to be equal to the last observed value from the same season
 `forecast = last observed value from the same season`
 
 ```promql
-namespace:loadsim_requests:rate5m offset 1d
+quantile_over_time(0.5, namespace:loadsim_requests:rate5m[1h] offset 23h30m)
 *
 (
   avg_over_time(namespace:loadsim_requests:rate5m[6h] offset 1h)
@@ -140,7 +140,7 @@ namespace:loadsim_requests:rate5m offset 1d
 )
 ```
 
-The season is one day, so the forecast is the value at the same time yesterday. It is scaled by how busy the last six hours were compared with the same six hours yesterday, so a generally higher or lower load carries over. The scaling only uses data up to one hour before, so the forecast could have been made one hour in advance.
+The season is one day, so the forecast starts from the median of the hour around the same time yesterday. The median drops short spikes such as yesterday's point anomaly, so they do not come back as a forecast. It is scaled by how busy the last six hours were compared with the same six hours yesterday, so a generally higher or lower load carries over. The scaling only uses data up to one hour before, so the forecast could have been made one hour in advance.
 
 ## Injections
 
