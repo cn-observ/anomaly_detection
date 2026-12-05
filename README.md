@@ -22,57 +22,59 @@ Detect injected anomalies and forecast resources, using only statistical methods
 
 **Point anomaly**
 
-A single value, spike or drop, that deviates strongly from the recent baseline. The baseline is the linear trend over the last hour. The gap is relative, so it means the same at night and at peak load. The standard deviation comes from the six hours before the last ten minutes, so a sudden anomaly does not hide itself. It counts as an anomaly when the absolute Z-Score exceeds 3.
+If an individual data instance can be considered as anomalous with respect to the rest of data, then the instance is termed a point anomaly.
 
-`Z-Score = ( current value / baseline - 1 ) / standard deviation`
+`z = ( current data value − mean of the data sample ) / standard deviation of the data sample`
 
 ```promql
 (
   namespace:loadsim_requests:rate5m
-  /
-  predict_linear(namespace:loadsim_requests:rate5m[1h], 0)
-  - 1
+  -
+  predict_linear(namespace:loadsim_requests:rate5m[30m] offset 10m, 600)
 )
 /
 stddev_over_time(
   (
     namespace:loadsim_requests:rate5m
-    /
-    predict_linear(namespace:loadsim_requests:rate5m[1h], 0)
-    - 1
-  )[6h:1m] offset 10m
+    -
+    predict_linear(namespace:loadsim_requests:rate5m[30m] offset 10m, 600)
+  )[1d:1m] offset 10m
 )
 ```
 
+The current request rate is compared with a baseline instead of a fixed mean, because the rate follows a daily curve. The baseline is a straight line through the 30 minutes before the last 10 minutes, extended to now. The last 10 minutes are left out, so a spike does not pull the baseline up. The standard deviation of the gap comes from the last day.
+
 **Contextual anomaly**
 
-A value that is normal in general but unusual for the time it occurs, such as peak traffic at night. The current value, averaged over 15 minutes, is compared with the hour around the same time yesterday. The gap is relative, and the standard deviation comes from the day before, so a long anomaly does not hide itself. It counts as an anomaly when the absolute Z-Score exceeds 3. It needs about three days of data.
+If a data instance is anomalous in a specific context, but not otherwise, then it is termed a contextual anomaly.
 
-`Z-Score = ( current value / value same time yesterday - 1 ) / standard deviation`
+`z = ( current data value − mean of the data sample in the same context ) / standard deviation of the data sample in the same context`
 
 ```promql
 (
-  avg_over_time(namespace:loadsim_requests:rate5m[15m])
+  avg_over_time(namespace:loadsim_requests:rate5m[30m])
   /
-  avg_over_time(namespace:loadsim_requests:rate5m[1h] offset 23h30m)
+  avg_over_time(namespace:loadsim_requests:rate5m[30m] offset 1d)
   - 1
 )
 /
 stddev_over_time(
   (
-    avg_over_time(namespace:loadsim_requests:rate5m[15m])
+    avg_over_time(namespace:loadsim_requests:rate5m[30m])
     /
-    avg_over_time(namespace:loadsim_requests:rate5m[1h] offset 23h30m)
+    avg_over_time(namespace:loadsim_requests:rate5m[30m] offset 1d)
     - 1
   )[1d:5m] offset 1d
 )
 ```
 
+The context is the time of day. The average of the last 30 minutes is compared with the same 30 minutes yesterday. Both windows have the same length, so the ramps in the morning and evening do not cause a gap every day. The gap is relative, because the load differs strongly by time of day. The standard deviation of the gap comes from the day before, so a long anomaly does not hide itself.
+
 **Collective anomaly (Trend)**
 
-A sequence of values that is anomalous as a whole, although no single point stands out. Here detected as a slow drift, such as a memory leak, through its slope. It counts as an anomaly when the absolute Z-Score exceeds 3. A restart drops the memory, which lowers the sensitivity for one day.
+If a collection of related data instances is anomalous with respect to the entire data set, it is termed a collective anomaly.
 
-`Z-Score = ( current slope - baseline slope ) / standard deviation of the slope`
+`z = ( current slope − mean of the slopes ) / standard deviation of the slopes`
 
 ```promql
 (
@@ -84,13 +86,15 @@ A sequence of values that is anomalous as a whole, although no single point stan
 stddev_over_time(deriv(namespace_container:container_memory_working_set_bytes:max{namespace="loadsim", container="server"}[1h])[1d:5m])
 ```
 
+The collection is the memory of the last hour, summed up by its slope. A slow drift such as a memory leak gives a slope that is unusual compared with the slopes of the last day. A restart drops the memory, which lowers the sensitivity for one day.
+
 ## Forecasts
 
 **Fill level**
 
-A linear regression over the recent fill level, extended 24 hours and 7 days into the future. Once a prediction reaches the capacity, the storage runs full within that time.
+A linear trend can be modelled by simply using x_{1,t} = t as a predictor.
 
-`Prediction = regression value now + slope × time ahead`
+`forecast = intercept + slope × time`
 
 ```promql
 predict_linear(namespace:loadsim_data_bytes:max[1d], 24 * 3600)
@@ -100,11 +104,13 @@ predict_linear(namespace:loadsim_data_bytes:max[1d], 24 * 3600)
 predict_linear(namespace:loadsim_data_bytes:max[3d], 7 * 24 * 3600)
 ```
 
+A straight line through the fill level of the last day is extended 24 hours, and a line through the last three days is extended 7 days. Once a forecast reaches the capacity, the storage runs full within that time.
+
 **Time until full**
 
-The time until the fill level reaches the capacity at the current growth rate.
+The slope β1 represents the average predicted change in y resulting from a one unit increase in x.
 
-`Time until full = ( capacity - fill level now ) / slope`
+`time until full = ( capacity − current fill level ) / slope`
 
 ```promql
 (
@@ -116,11 +122,13 @@ The time until the fill level reaches the capacity at the current growth rate.
 deriv(namespace:loadsim_data_bytes:max[1d])
 ```
 
+The free space is divided by the growth per second of the last day.
+
 **Request rate forecast**
 
-The rate at the same time yesterday, scaled by how busy the last six hours were compared with the same six hours yesterday. The scaling only uses data up to one hour before, so the forecast could have been made one hour in advance. It needs a little more than one day of data.
+We set each forecast to be equal to the last observed value from the same season.
 
-`Forecast = value same time yesterday × ( average last 6h / average same 6h yesterday )`
+`forecast = last observed value from the same season`
 
 ```promql
 namespace:loadsim_requests:rate5m offset 1d
@@ -131,6 +139,8 @@ namespace:loadsim_requests:rate5m offset 1d
   avg_over_time(namespace:loadsim_requests:rate5m[6h] offset 25h)
 )
 ```
+
+The season is one day, so the forecast is the value at the same time yesterday. It is scaled by how busy the last six hours were compared with the same six hours yesterday, so a generally higher or lower load carries over. The scaling only uses data up to one hour before, so the forecast could have been made one hour in advance.
 
 ## Injections
 
