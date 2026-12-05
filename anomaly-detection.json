@@ -48,7 +48,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "(\n  namespace:loadsim_requests:rate5m\n  -\n  predict_linear(namespace:loadsim_requests:rate5m[30m] offset 10m, 600)\n)\n/\nstddev_over_time(\n  (\n    namespace:loadsim_requests:rate5m\n    -\n    predict_linear(namespace:loadsim_requests:rate5m[30m] offset 10m, 600)\n  )[1d:1m] offset 10m\n)",
+                        "expr": "(\n  namespace:loadsim_requests:rate5m\n  -\n  predict_linear(namespace:loadsim_requests:rate5m[30m] offset 10m, 0)\n)\n/\nstddev_over_time(\n  (\n    namespace:loadsim_requests:rate5m\n    -\n    predict_linear(namespace:loadsim_requests:rate5m[30m] offset 10m, 0)\n  )[1d:1m] offset 10m\n)",
                         "legendFormat": "Z-Score",
                         "range": true
                       },

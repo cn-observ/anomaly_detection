@@ -30,14 +30,14 @@ If an individual data instance can be considered as anomalous with respect to th
 (
   namespace:loadsim_requests:rate5m
   -
-  predict_linear(namespace:loadsim_requests:rate5m[30m] offset 10m, 600)
+  predict_linear(namespace:loadsim_requests:rate5m[30m] offset 10m, 0)
 )
 /
 stddev_over_time(
   (
     namespace:loadsim_requests:rate5m
     -
-    predict_linear(namespace:loadsim_requests:rate5m[30m] offset 10m, 600)
+    predict_linear(namespace:loadsim_requests:rate5m[30m] offset 10m, 0)
   )[1d:1m] offset 10m
 )
 ```
