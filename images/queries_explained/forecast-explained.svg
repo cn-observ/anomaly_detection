@@ -2,18 +2,7 @@
 <rect width="1342" height="450" fill="#ffffff"/>
 <text x="16" y="24" font-size="15" fill="#191919" font-weight="600">Query</text>
 <rect x="16" y="40" width="550" height="197" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-<text x="32" y="66" font-size="12" fill="#1f2328" font-family="ui-monospace, Consolas, Menlo, monospace" xml:space="preserve" style="white-space: pre">
-<tspan x="32" dy="0"><tspan fill="#6f42c1">quantile_over_time</tspan><tspan fill="#57606a">(</tspan></tspan>
-<tspan x="32" dy="17">  <tspan fill="#0550ae">0.5</tspan><tspan fill="#57606a">,</tspan></tspan>
-<tspan x="32" dy="17">  namespace:loadsim_requests:rate5m<tspan fill="#57606a">[</tspan><tspan fill="#0550ae">1h</tspan><tspan fill="#57606a">]</tspan> <tspan fill="#cf222e">offset</tspan> <tspan fill="#0550ae">23h30m</tspan></tspan>
-<tspan x="32" dy="17"><tspan fill="#57606a">)</tspan></tspan>
-<tspan x="32" dy="17"><tspan fill="#57606a">*</tspan></tspan>
-<tspan x="32" dy="17"><tspan fill="#57606a">(</tspan></tspan>
-<tspan x="32" dy="17">  <tspan fill="#6f42c1">avg_over_time</tspan><tspan fill="#57606a">(</tspan>namespace:loadsim_requests:rate5m<tspan fill="#57606a">[</tspan><tspan fill="#0550ae">6h</tspan><tspan fill="#57606a">]</tspan> <tspan fill="#cf222e">offset</tspan> <tspan fill="#0550ae">1h</tspan><tspan fill="#57606a">)</tspan></tspan>
-<tspan x="32" dy="17">  <tspan fill="#57606a">/</tspan></tspan>
-<tspan x="32" dy="17">  <tspan fill="#6f42c1">avg_over_time</tspan><tspan fill="#57606a">(</tspan>namespace:loadsim_requests:rate5m<tspan fill="#57606a">[</tspan><tspan fill="#0550ae">6h</tspan><tspan fill="#57606a">]</tspan> <tspan fill="#cf222e">offset</tspan> <tspan fill="#0550ae">25h</tspan><tspan fill="#57606a">)</tspan></tspan>
-<tspan x="32" dy="17"><tspan fill="#57606a">)</tspan></tspan>
-</text>
+<text x="32" y="66" font-size="12" fill="#1f2328" font-family="ui-monospace, Consolas, Menlo, monospace" xml:space="preserve" style="white-space: pre"><tspan x="32" dy="0"><tspan fill="#6f42c1">quantile_over_time</tspan><tspan fill="#57606a">(</tspan></tspan><tspan x="32" dy="17">  <tspan fill="#0550ae">0.5</tspan><tspan fill="#57606a">,</tspan></tspan><tspan x="32" dy="17">  namespace:loadsim_requests:rate5m<tspan fill="#57606a">[</tspan><tspan fill="#0550ae">1h</tspan><tspan fill="#57606a">]</tspan> <tspan fill="#cf222e">offset</tspan> <tspan fill="#0550ae">23h30m</tspan></tspan><tspan x="32" dy="17"><tspan fill="#57606a">)</tspan></tspan><tspan x="32" dy="17"><tspan fill="#57606a">*</tspan></tspan><tspan x="32" dy="17"><tspan fill="#57606a">(</tspan></tspan><tspan x="32" dy="17">  <tspan fill="#6f42c1">avg_over_time</tspan><tspan fill="#57606a">(</tspan>namespace:loadsim_requests:rate5m<tspan fill="#57606a">[</tspan><tspan fill="#0550ae">6h</tspan><tspan fill="#57606a">]</tspan> <tspan fill="#cf222e">offset</tspan> <tspan fill="#0550ae">1h</tspan><tspan fill="#57606a">)</tspan></tspan><tspan x="32" dy="17">  <tspan fill="#57606a">/</tspan></tspan><tspan x="32" dy="17">  <tspan fill="#6f42c1">avg_over_time</tspan><tspan fill="#57606a">(</tspan>namespace:loadsim_requests:rate5m<tspan fill="#57606a">[</tspan><tspan fill="#0550ae">6h</tspan><tspan fill="#57606a">]</tspan> <tspan fill="#cf222e">offset</tspan> <tspan fill="#0550ae">25h</tspan><tspan fill="#57606a">)</tspan></tspan><tspan x="32" dy="17"><tspan fill="#57606a">)</tspan></tspan></text>
 <g transform="translate(582 0)">
 <text x="16" y="186" font-size="12" fill="#666666" text-anchor="middle" transform="rotate(-90 16 186)">requests per second</text>
 <text x="64" y="24" font-size="15" fill="#191919" font-weight="600">Forecast: yesterday at this time, scaled by how busy today is</text>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1342" height="350" viewBox="0 0 1342 350" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
+<rect width="1342" height="350" fill="#ffffff"/>
+<text x="16" y="22" font-size="14" fill="#191919">forecast = intercept + slope × time</text>
+<rect x="16" y="40" width="550" height="180" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<text x="32" y="66" font-size="12" fill="#1f2328" font-family="ui-monospace, Consolas, Menlo, monospace" xml:space="preserve" style="white-space: pre"><tspan x="32" dy="0"><tspan fill="#6f42c1">predict_linear</tspan><tspan fill="#57606a">(</tspan></tspan><tspan x="32" dy="17">  namespace:loadsim_data_bytes:max<tspan fill="#57606a">[</tspan><tspan fill="#0550ae">1d</tspan><tspan fill="#57606a">]</tspan><tspan fill="#57606a">,</tspan></tspan><tspan x="32" dy="17">  <tspan fill="#0550ae">24</tspan> <tspan fill="#57606a">*</tspan> <tspan fill="#0550ae">3600</tspan></tspan><tspan x="32" dy="17"><tspan fill="#57606a">)</tspan></tspan><tspan x="32" dy="17"> </tspan><tspan x="32" dy="17"><tspan fill="#6f42c1">predict_linear</tspan><tspan fill="#57606a">(</tspan></tspan><tspan x="32" dy="17">  namespace:loadsim_data_bytes:max<tspan fill="#57606a">[</tspan><tspan fill="#0550ae">3d</tspan><tspan fill="#57606a">]</tspan><tspan fill="#57606a">,</tspan></tspan><tspan x="32" dy="17">  <tspan fill="#0550ae">7</tspan> <tspan fill="#57606a">*</tspan> <tspan fill="#0550ae">24</tspan> <tspan fill="#57606a">*</tspan> <tspan fill="#0550ae">3600</tspan></tspan><tspan x="32" dy="17"><tspan fill="#57606a">)</tspan></tspan></text>
+<text x="16" y="254" font-size="18" fill="#191919" font-weight="600">24 h: 6.45 + 1.41 × 1 = 7.9 GiB</text>
+<text x="16" y="282" font-size="18" fill="#191919" font-weight="600">7 d: 6.04 + 0.75 × 7 = 11.3 GiB</text>
+<g transform="translate(582 0)">
+<text x="16" y="186" font-size="12" fill="#666666" text-anchor="middle" transform="rotate(-90 16 186)">data in GiB</text>
+<text x="556.8" y="44" font-size="12" fill="#666666">line through the last 3 days</text>
+<line x1="530.8" x2="550.8" y1="40" y2="40" stroke="#666666" stroke-width="2"/>
+<text x="352.8" y="44" font-size="12" fill="#666666">line through the last day</text>
+<line x1="326.8" x2="346.8" y1="40" y2="40" stroke="#191919" stroke-width="2"/>
+<rect x="64" y="56" width="165.6" height="260" fill="#191919" fill-opacity="0.03"/>
+<rect x="174.4" y="56" width="55.2" height="260" fill="#191919" fill-opacity="0.04"/>
+<text x="119.2" y="72" font-size="12" fill="#666666" text-anchor="middle">last 3 days</text>
+<text x="202" y="72" font-size="12" fill="#666666" text-anchor="middle">last day</text>
+<line x1="64" x2="64" y1="56" y2="316" stroke="#e7e7e7" stroke-width="1"/>
+<text x="64" y="334" font-size="12" fill="#666666" text-anchor="middle">−3 d</text>
+<line x1="119.2" x2="119.2" y1="56" y2="316" stroke="#e7e7e7" stroke-width="1"/>
+<text x="119.2" y="334" font-size="12" fill="#666666" text-anchor="middle">−2 d</text>
+<line x1="174.4" x2="174.4" y1="56" y2="316" stroke="#e7e7e7" stroke-width="1"/>
+<text x="174.4" y="334" font-size="12" fill="#666666" text-anchor="middle">−1 d</text>
+<line x1="229.6" x2="229.6" y1="56" y2="316" stroke="#e7e7e7" stroke-width="1"/>
+<text x="229.6" y="334" font-size="12" fill="#666666" text-anchor="middle">now</text>
+<line x1="284.8" x2="284.8" y1="56" y2="316" stroke="#e7e7e7" stroke-width="1"/>
+<text x="284.8" y="334" font-size="12" fill="#666666" text-anchor="middle">+1 d</text>
+<line x1="340" x2="340" y1="56" y2="316" stroke="#e7e7e7" stroke-width="1"/>
+<text x="340" y="334" font-size="12" fill="#666666" text-anchor="middle">+2 d</text>
+<line x1="395.2" x2="395.2" y1="56" y2="316" stroke="#e7e7e7" stroke-width="1"/>
+<text x="395.2" y="334" font-size="12" fill="#666666" text-anchor="middle">+3 d</text>
+<line x1="450.4" x2="450.4" y1="56" y2="316" stroke="#e7e7e7" stroke-width="1"/>
+<text x="450.4" y="334" font-size="12" fill="#666666" text-anchor="middle">+4 d</text>
+<line x1="505.6" x2="505.6" y1="56" y2="316" stroke="#e7e7e7" stroke-width="1"/>
+<text x="505.6" y="334" font-size="12" fill="#666666" text-anchor="middle">+5 d</text>
+<line x1="560.8" x2="560.8" y1="56" y2="316" stroke="#e7e7e7" stroke-width="1"/>
+<text x="560.8" y="334" font-size="12" fill="#666666" text-anchor="middle">+6 d</text>
+<line x1="616" x2="616" y1="56" y2="316" stroke="#e7e7e7" stroke-width="1"/>
+<text x="616" y="334" font-size="12" fill="#666666" text-anchor="middle">+7 d</text>
+<line x1="64" x2="616" y1="316" y2="316" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56" y="320" font-size="12" fill="#666666" text-anchor="end">0</text>
+<line x1="64" x2="616" y1="278.9" y2="278.9" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56" y="282.9" font-size="12" fill="#666666" text-anchor="end">2</text>
+<line x1="64" x2="616" y1="241.7" y2="241.7" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56" y="245.7" font-size="12" fill="#666666" text-anchor="end">4</text>
+<line x1="64" x2="616" y1="204.6" y2="204.6" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56" y="208.6" font-size="12" fill="#666666" text-anchor="end">6</text>
+<line x1="64" x2="616" y1="167.4" y2="167.4" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56" y="171.4" font-size="12" fill="#666666" text-anchor="end">8</text>
+<line x1="64" x2="616" y1="130.3" y2="130.3" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56" y="134.3" font-size="12" fill="#666666" text-anchor="end">10</text>
+<line x1="64" x2="616" y1="93.1" y2="93.1" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56" y="97.1" font-size="12" fill="#666666" text-anchor="end">12</text>
+<line x1="64" x2="616" y1="56" y2="56" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56" y="60" font-size="12" fill="#666666" text-anchor="end">14</text>
+<line x1="64" x2="616" y1="130.3" y2="130.3" stroke="#dc3c3d" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="628" y="134.3" font-size="12" fill="#dc3c3d">capacity 10 GiB</text>
+<polyline fill="none" stroke="#257de0" stroke-width="1.5" points="64,239.6 66.3,241.6 68.6,241.2 70.9,239.2 73.2,241.2 75.5,239.7 77.8,237.8 80.1,237.8 82.4,238.3 84.7,238.4 87,238.3 89.3,237.6 91.6,236.8 93.9,237.1 96.2,236 98.5,237.3 100.8,236.6 103.1,237.3 105.4,235.1 107.7,235.7 110,233.7 112.3,233.5 114.6,233.3 116.9,232.5 119.2,231.9 121.5,232 123.8,231.7 126.1,230 128.4,230.4 130.7,229.3 133,229.2 135.3,228.2 137.6,228.2 139.9,227.9 142.2,227.3 144.5,228.3 146.8,228.2 149.1,228.6 151.4,227.6 153.7,226.9 156,227.2 158.3,227.1 160.6,227.4 162.9,227.4 165.2,225.4 167.5,224.9 169.8,224.2 172.1,223.3 174.4,223.4 176.7,220.8 179,220.1 181.3,219.9 183.6,218 185.9,216.4 188.2,216 190.5,214.4 192.8,212.9 195.1,212.8 197.4,211.2 199.7,209.9 202,209.5 204.3,207.3 206.6,207.9 208.9,206.5 211.2,205.1 213.5,205.9 215.8,203.1 218.1,202.7 220.4,200.5 222.7,199 225,198.7 227.3,196.3 229.6,195.9"/>
+<line x1="64" x2="229.6" y1="245.6" y2="203.8" stroke="#666666" stroke-width="2"/>
+<line x1="229.6" x2="616" y1="203.8" y2="106.4" stroke="#666666" stroke-width="2" stroke-dasharray="4 3"/>
+<line x1="174.4" x2="229.6" y1="222.5" y2="196.2" stroke="#191919" stroke-width="2"/>
+<line x1="229.6" x2="284.8" y1="196.2" y2="170" stroke="#191919" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="284.8" cy="170" r="4.5" fill="#191919" stroke="#ffffff" stroke-width="2"/>
+<text x="294.8" y="162" font-size="12" fill="#191919">in 24 h: 7.9 GiB</text>
+<circle cx="616" cy="106.4" r="4.5" fill="#666666" stroke="#ffffff" stroke-width="2"/>
+<text x="628" y="110.4" font-size="12" fill="#191919">in 7 d: 11.3 GiB</text>
+<circle cx="521.2" cy="130.3" r="4.5" fill="#dc3c3d" stroke="#ffffff" stroke-width="2"/>
+<text x="511.2" y="120.3" font-size="12" fill="#dc3c3d" text-anchor="end" font-weight="600">full after about 5.3 d</text>
+<rect x="4" y="4" width="752" height="342" rx="6" fill="none" stroke="#8c8c8c" stroke-width="1.5"/>
+</g>
+</svg>
