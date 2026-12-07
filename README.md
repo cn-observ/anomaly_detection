@@ -78,15 +78,15 @@ If a collection of related data instances is anomalous with respect to the entir
 
 ```promql
 (
-  deriv(namespace_container:container_memory_working_set_bytes:max{namespace="loadsim", container="server"}[6h])
+  deriv(namespace:loadsim_data_bytes:max[1d])
   -
-  avg_over_time(deriv(namespace_container:container_memory_working_set_bytes:max{namespace="loadsim", container="server"}[6h])[7d:30m] offset 1d)
+  avg_over_time(deriv(namespace:loadsim_data_bytes:max[1d])[7d:1h] offset 1d)
 )
 /
-stddev_over_time(deriv(namespace_container:container_memory_working_set_bytes:max{namespace="loadsim", container="server"}[6h])[7d:30m] offset 1d)
+stddev_over_time(deriv(namespace:loadsim_data_bytes:max[1d])[7d:1h] offset 1d)
 ```
 
-The collection is the memory of the last 6 hours, summed up by its slope. A slow drift such as a memory leak gives a slope that is unusual compared with the slopes of the 7 days before. The baseline ends one day ago, so a long leak does not hide itself. A restart drops the memory, which lowers the sensitivity for one week, starting one day after the restart.
+The collection is the fill level of the data file over the last day, summed up by its slope. A whole day contains every time of day once, so the daily load curve does not change the slope. The slope is compared with the slopes of the 7 days before, and the baseline ends one day ago, so a long anomaly does not hide itself. The weekend has less load, which widens the baseline and lowers the sensitivity.
 
 ## Forecasts
 
@@ -105,24 +105,6 @@ predict_linear(namespace:loadsim_data_bytes:max[3d], 7 * 24 * 3600)
 ```
 
 A straight line through the fill level of the last day is extended 24 hours, and a line through the last three days is extended 7 days. Once a forecast reaches the capacity, the storage runs full within that time.
-
-**Time until full**
-
-The slope β1 represents the average predicted change in y resulting from a one unit increase in x.
-
-`time until full = ( capacity − current fill level ) / slope`
-
-```promql
-(
-  max by (namespace) (loadsim_data_capacity_bytes)
-  -
-  namespace:loadsim_data_bytes:max
-)
-/
-deriv(namespace:loadsim_data_bytes:max[1d])
-```
-
-The free space is divided by the growth per second of the last day.
 
 **Request rate forecast**
 
@@ -166,6 +148,11 @@ Set a memory leak of 128 bytes per request on the server through the admin endpo
 Time start: 5.12 16:22
 Time edit: 5.12 18:16 Reduced to 32 bytes per request
 
+### Collective Anomaly Injection
+
+Stop writing to the data file by setting `recordBytes` of the server to 0. The requests keep coming, only the data file stops growing.
+
+Time start:
 
 ## References
 
