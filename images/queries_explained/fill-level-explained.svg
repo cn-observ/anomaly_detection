@@ -1,5 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="450" viewBox="0 0 760 450" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
-<rect width="760" height="450" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1342" height="450" viewBox="0 0 1342 450" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
+<rect width="1342" height="450" fill="#ffffff"/>
+<text x="16" y="24" font-size="15" fill="#191919" font-weight="600">Query</text>
+<rect x="16" y="40" width="550" height="180" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<text x="32" y="66" font-size="12" fill="#1f2328" font-family="ui-monospace, Consolas, Menlo, monospace" xml:space="preserve" style="white-space: pre">
+<tspan x="32" dy="0"><tspan fill="#6f42c1">predict_linear</tspan><tspan fill="#57606a">(</tspan></tspan>
+<tspan x="32" dy="17">  namespace:loadsim_data_bytes:max<tspan fill="#57606a">[</tspan><tspan fill="#0550ae">1d</tspan><tspan fill="#57606a">]</tspan><tspan fill="#57606a">,</tspan></tspan>
+<tspan x="32" dy="17">  <tspan fill="#0550ae">24</tspan> <tspan fill="#57606a">*</tspan> <tspan fill="#0550ae">3600</tspan></tspan>
+<tspan x="32" dy="17"><tspan fill="#57606a">)</tspan></tspan>
+<tspan x="32" dy="17"> </tspan>
+<tspan x="32" dy="17"><tspan fill="#6f42c1">predict_linear</tspan><tspan fill="#57606a">(</tspan></tspan>
+<tspan x="32" dy="17">  namespace:loadsim_data_bytes:max<tspan fill="#57606a">[</tspan><tspan fill="#0550ae">3d</tspan><tspan fill="#57606a">]</tspan><tspan fill="#57606a">,</tspan></tspan>
+<tspan x="32" dy="17">  <tspan fill="#0550ae">7</tspan> <tspan fill="#57606a">*</tspan> <tspan fill="#0550ae">24</tspan> <tspan fill="#57606a">*</tspan> <tspan fill="#0550ae">3600</tspan></tspan>
+<tspan x="32" dy="17"><tspan fill="#57606a">)</tspan></tspan>
+</text>
+<g transform="translate(582 0)">
 <text x="16" y="186" font-size="12" fill="#666666" text-anchor="middle" transform="rotate(-90 16 186)">data in GiB</text>
 <text x="64" y="24" font-size="15" fill="#191919" font-weight="600">Fill level: where do straight lines through the past end up?</text>
 <text x="556.8" y="44" font-size="12" fill="#666666">line through the last 3 days</text>
@@ -66,4 +80,5 @@
 <text x="64" y="412" font-size="18" fill="#191919" font-weight="600">24 h: 6.45 + 1.41 × 1 = 7.9 GiB</text>
 <text x="404" y="412" font-size="18" fill="#191919" font-weight="600">7 d: 6.04 + 0.75 × 7 = 11.3 GiB</text>
 <text x="736" y="438" font-size="12" fill="#666666" text-anchor="end">Illustrative values</text>
+</g>
 </svg>

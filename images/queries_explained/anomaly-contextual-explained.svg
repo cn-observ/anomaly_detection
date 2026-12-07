@@ -1,5 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="708" viewBox="0 0 760 708" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
-<rect width="760" height="708" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1342" height="708" viewBox="0 0 1342 708" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
+<rect width="1342" height="708" fill="#ffffff"/>
+<text x="16" y="24" font-size="15" fill="#191919" font-weight="600">Query</text>
+<rect x="16" y="40" width="550" height="282" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<text x="32" y="66" font-size="12" fill="#1f2328" font-family="ui-monospace, Consolas, Menlo, monospace" xml:space="preserve" style="white-space: pre">
+<tspan x="32" dy="0"><tspan fill="#57606a">(</tspan></tspan>
+<tspan x="32" dy="17">  <tspan fill="#6f42c1">avg_over_time</tspan><tspan fill="#57606a">(</tspan>namespace:loadsim_requests:rate5m<tspan fill="#57606a">[</tspan><tspan fill="#0550ae">30m</tspan><tspan fill="#57606a">]</tspan><tspan fill="#57606a">)</tspan></tspan>
+<tspan x="32" dy="17">  <tspan fill="#57606a">/</tspan></tspan>
+<tspan x="32" dy="17">  <tspan fill="#6f42c1">avg_over_time</tspan><tspan fill="#57606a">(</tspan>namespace:loadsim_requests:rate5m<tspan fill="#57606a">[</tspan><tspan fill="#0550ae">30m</tspan><tspan fill="#57606a">]</tspan> <tspan fill="#cf222e">offset</tspan> <tspan fill="#0550ae">1d</tspan><tspan fill="#57606a">)</tspan></tspan>
+<tspan x="32" dy="17">  <tspan fill="#57606a">-</tspan> <tspan fill="#0550ae">1</tspan></tspan>
+<tspan x="32" dy="17"><tspan fill="#57606a">)</tspan></tspan>
+<tspan x="32" dy="17"><tspan fill="#57606a">/</tspan></tspan>
+<tspan x="32" dy="17"><tspan fill="#6f42c1">stddev_over_time</tspan><tspan fill="#57606a">(</tspan></tspan>
+<tspan x="32" dy="17">  <tspan fill="#57606a">(</tspan></tspan>
+<tspan x="32" dy="17">    <tspan fill="#6f42c1">avg_over_time</tspan><tspan fill="#57606a">(</tspan>namespace:loadsim_requests:rate5m<tspan fill="#57606a">[</tspan><tspan fill="#0550ae">30m</tspan><tspan fill="#57606a">]</tspan><tspan fill="#57606a">)</tspan></tspan>
+<tspan x="32" dy="17">    <tspan fill="#57606a">/</tspan></tspan>
+<tspan x="32" dy="17">    <tspan fill="#6f42c1">avg_over_time</tspan><tspan fill="#57606a">(</tspan>namespace:loadsim_requests:rate5m<tspan fill="#57606a">[</tspan><tspan fill="#0550ae">30m</tspan><tspan fill="#57606a">]</tspan> <tspan fill="#cf222e">offset</tspan> <tspan fill="#0550ae">1d</tspan><tspan fill="#57606a">)</tspan></tspan>
+<tspan x="32" dy="17">    <tspan fill="#57606a">-</tspan> <tspan fill="#0550ae">1</tspan></tspan>
+<tspan x="32" dy="17">  <tspan fill="#57606a">)</tspan><tspan fill="#57606a">[</tspan><tspan fill="#0550ae">1d</tspan>:5m<tspan fill="#57606a">]</tspan> <tspan fill="#cf222e">offset</tspan> <tspan fill="#0550ae">1d</tspan></tspan>
+<tspan x="32" dy="17"><tspan fill="#57606a">)</tspan></tspan>
+</text>
+<g transform="translate(582 0)">
 <text x="16" y="156" font-size="12" fill="#666666" text-anchor="middle" transform="rotate(-90 16 156)">requests per second</text>
 <text x="64" y="24" font-size="15" fill="#191919" font-weight="600">Numerator: how much busier is it than at the same time yesterday?</text>
 <line x1="76" x2="96" y1="70" y2="70" stroke="#257de0" stroke-width="2"/>
@@ -82,4 +102,5 @@
 <text x="64" y="642" font-size="13" fill="#191919">z = ( average today / average yesterday − 1 ) / standard deviation of the gaps of the day before</text>
 <text x="64" y="670" font-size="18" fill="#191919" font-weight="600">z = ( 46 / 40 − 1 ) / 0.05 = 3</text>
 <text x="736" y="696" font-size="12" fill="#666666" text-anchor="end">Illustrative values</text>
+</g>
 </svg>

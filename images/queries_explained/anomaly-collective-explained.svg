@@ -1,5 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="708" viewBox="0 0 760 708" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
-<rect width="760" height="708" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1342" height="708" viewBox="0 0 1342 708" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
+<rect width="1342" height="708" fill="#ffffff"/>
+<text x="16" y="24" font-size="15" fill="#191919" font-weight="600">Query</text>
+<rect x="16" y="40" width="550" height="418" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<text x="32" y="66" font-size="12" fill="#1f2328" font-family="ui-monospace, Consolas, Menlo, monospace" xml:space="preserve" style="white-space: pre">
+<tspan x="32" dy="0"><tspan fill="#57606a">(</tspan></tspan>
+<tspan x="32" dy="17">  <tspan fill="#6f42c1">deriv</tspan><tspan fill="#57606a">(</tspan></tspan>
+<tspan x="32" dy="17">    namespace_container:container_memory_working_set_bytes:max<tspan fill="#57606a">{</tspan></tspan>
+<tspan x="32" dy="17">      <tspan fill="#953800">namespace</tspan><tspan fill="#57606a">=</tspan><tspan fill="#0a3069">"loadsim"</tspan><tspan fill="#57606a">,</tspan> <tspan fill="#953800">container</tspan><tspan fill="#57606a">=</tspan><tspan fill="#0a3069">"server"</tspan></tspan>
+<tspan x="32" dy="17">    <tspan fill="#57606a">}</tspan><tspan fill="#57606a">[</tspan><tspan fill="#0550ae">6h</tspan><tspan fill="#57606a">]</tspan></tspan>
+<tspan x="32" dy="17">  <tspan fill="#57606a">)</tspan></tspan>
+<tspan x="32" dy="17">  <tspan fill="#57606a">-</tspan></tspan>
+<tspan x="32" dy="17">  <tspan fill="#6f42c1">avg_over_time</tspan><tspan fill="#57606a">(</tspan></tspan>
+<tspan x="32" dy="17">    <tspan fill="#6f42c1">deriv</tspan><tspan fill="#57606a">(</tspan></tspan>
+<tspan x="32" dy="17">      namespace_container:container_memory_working_set_bytes:max<tspan fill="#57606a">{</tspan></tspan>
+<tspan x="32" dy="17">        <tspan fill="#953800">namespace</tspan><tspan fill="#57606a">=</tspan><tspan fill="#0a3069">"loadsim"</tspan><tspan fill="#57606a">,</tspan> <tspan fill="#953800">container</tspan><tspan fill="#57606a">=</tspan><tspan fill="#0a3069">"server"</tspan></tspan>
+<tspan x="32" dy="17">      <tspan fill="#57606a">}</tspan><tspan fill="#57606a">[</tspan><tspan fill="#0550ae">6h</tspan><tspan fill="#57606a">]</tspan></tspan>
+<tspan x="32" dy="17">    <tspan fill="#57606a">)</tspan><tspan fill="#57606a">[</tspan><tspan fill="#0550ae">7d</tspan>:30m<tspan fill="#57606a">]</tspan> <tspan fill="#cf222e">offset</tspan> <tspan fill="#0550ae">1d</tspan></tspan>
+<tspan x="32" dy="17">  <tspan fill="#57606a">)</tspan></tspan>
+<tspan x="32" dy="17"><tspan fill="#57606a">)</tspan></tspan>
+<tspan x="32" dy="17"><tspan fill="#57606a">/</tspan></tspan>
+<tspan x="32" dy="17"><tspan fill="#6f42c1">stddev_over_time</tspan><tspan fill="#57606a">(</tspan></tspan>
+<tspan x="32" dy="17">  <tspan fill="#6f42c1">deriv</tspan><tspan fill="#57606a">(</tspan></tspan>
+<tspan x="32" dy="17">    namespace_container:container_memory_working_set_bytes:max<tspan fill="#57606a">{</tspan></tspan>
+<tspan x="32" dy="17">      <tspan fill="#953800">namespace</tspan><tspan fill="#57606a">=</tspan><tspan fill="#0a3069">"loadsim"</tspan><tspan fill="#57606a">,</tspan> <tspan fill="#953800">container</tspan><tspan fill="#57606a">=</tspan><tspan fill="#0a3069">"server"</tspan></tspan>
+<tspan x="32" dy="17">    <tspan fill="#57606a">}</tspan><tspan fill="#57606a">[</tspan><tspan fill="#0550ae">6h</tspan><tspan fill="#57606a">]</tspan></tspan>
+<tspan x="32" dy="17">  <tspan fill="#57606a">)</tspan><tspan fill="#57606a">[</tspan><tspan fill="#0550ae">7d</tspan>:30m<tspan fill="#57606a">]</tspan> <tspan fill="#cf222e">offset</tspan> <tspan fill="#0550ae">1d</tspan></tspan>
+<tspan x="32" dy="17"><tspan fill="#57606a">)</tspan></tspan>
+</text>
+<g transform="translate(582 0)">
 <text x="16" y="156" font-size="12" fill="#666666" text-anchor="middle" transform="rotate(-90 16 156)">memory in MiB</text>
 <text x="64" y="24" font-size="15" fill="#191919" font-weight="600">Numerator: how much faster than usual is memory growing?</text>
 <rect x="432" y="56" width="184" height="200" fill="#191919" fill-opacity="0.06"/>
@@ -83,4 +111,5 @@
 <text x="64" y="642" font-size="13" fill="#191919">z = ( slope now − mean of the slopes ) / standard deviation of the slopes, both of the day before</text>
 <text x="64" y="670" font-size="18" fill="#191919" font-weight="600">z = ( 20 − 2 ) / 6 = 3</text>
 <text x="736" y="696" font-size="12" fill="#666666" text-anchor="end">Illustrative values</text>
+</g>
 </svg>
