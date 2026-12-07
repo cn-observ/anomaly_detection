@@ -78,15 +78,15 @@ If a collection of related data instances is anomalous with respect to the entir
 
 ```promql
 (
-  deriv(namespace_container:container_memory_working_set_bytes:max{namespace="loadsim", container="server"}[1h])
+  deriv(namespace_container:container_memory_working_set_bytes:max{namespace="loadsim", container="server"}[6h])
   -
-  avg_over_time(deriv(namespace_container:container_memory_working_set_bytes:max{namespace="loadsim", container="server"}[1h])[1d:5m] offset 1d)
+  avg_over_time(deriv(namespace_container:container_memory_working_set_bytes:max{namespace="loadsim", container="server"}[6h])[7d:30m] offset 1d)
 )
 /
-stddev_over_time(deriv(namespace_container:container_memory_working_set_bytes:max{namespace="loadsim", container="server"}[1h])[1d:5m] offset 1d)
+stddev_over_time(deriv(namespace_container:container_memory_working_set_bytes:max{namespace="loadsim", container="server"}[6h])[7d:30m] offset 1d)
 ```
 
-The collection is the memory of the last hour, summed up by its slope. A slow drift such as a memory leak gives a slope that is unusual compared with the slopes of the day before. The day before is used instead of the last day, so a long leak does not hide itself. A restart drops the memory, which lowers the sensitivity for one day, starting one day after the restart.
+The collection is the memory of the last 6 hours, summed up by its slope. A slow drift such as a memory leak gives a slope that is unusual compared with the slopes of the 7 days before. The baseline ends one day ago, so a long leak does not hide itself. A restart drops the memory, which lowers the sensitivity for one week, starting one day after the restart.
 
 ## Forecasts
 

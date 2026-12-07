@@ -794,7 +794,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "(\n  deriv(namespace_container:container_memory_working_set_bytes:max{namespace=\"loadsim\", container=\"server\"}[1h])\n  -\n  avg_over_time(deriv(namespace_container:container_memory_working_set_bytes:max{namespace=\"loadsim\", container=\"server\"}[1h])[1d:5m] offset 1d)\n)\n/\nstddev_over_time(deriv(namespace_container:container_memory_working_set_bytes:max{namespace=\"loadsim\", container=\"server\"}[1h])[1d:5m] offset 1d)",
+                        "expr": "(\n  deriv(namespace_container:container_memory_working_set_bytes:max{namespace=\"loadsim\", container=\"server\"}[6h])\n  -\n  avg_over_time(deriv(namespace_container:container_memory_working_set_bytes:max{namespace=\"loadsim\", container=\"server\"}[6h])[7d:30m] offset 1d)\n)\n/\nstddev_over_time(deriv(namespace_container:container_memory_working_set_bytes:max{namespace=\"loadsim\", container=\"server\"}[6h])[7d:30m] offset 1d)",
                         "legendFormat": "Z-Score",
                         "range": true
                       },
