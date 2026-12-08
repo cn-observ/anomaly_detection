@@ -748,7 +748,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "(\n  avg_over_time(namespace:loadsim_requests:rate5m[30m])\n  /\n  avg_over_time(namespace:loadsim_requests:rate5m[30m] offset 1d)\n  - 1\n)\n/\nstddev_over_time(\n  (\n    avg_over_time(namespace:loadsim_requests:rate5m[30m])\n    /\n    avg_over_time(namespace:loadsim_requests:rate5m[30m] offset 1d)\n    - 1\n  )[1d:5m] offset 1d\n)",
+                        "expr": "(\n  namespace:loadsim_requests:rate5m\n  -\n  namespace:loadsim_requests:rate5m offset 1d\n)\n/\nstddev_over_time(\n  (\n    namespace:loadsim_requests:rate5m\n    -\n    namespace:loadsim_requests:rate5m offset 1d\n  )[1d:5m] offset 1d\n)",
                         "legendFormat": "Z-Score",
                         "range": true
                       },

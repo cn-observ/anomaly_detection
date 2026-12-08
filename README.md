@@ -52,23 +52,21 @@ If a data instance is anomalous in a specific context, but not otherwise, then i
 
 ```promql
 (
-  avg_over_time(namespace:loadsim_requests:rate5m[30m])
-  /
-  avg_over_time(namespace:loadsim_requests:rate5m[30m] offset 1d)
-  - 1
+  namespace:loadsim_requests:rate5m
+  -
+  namespace:loadsim_requests:rate5m offset 1d
 )
 /
 stddev_over_time(
   (
-    avg_over_time(namespace:loadsim_requests:rate5m[30m])
-    /
-    avg_over_time(namespace:loadsim_requests:rate5m[30m] offset 1d)
-    - 1
+    namespace:loadsim_requests:rate5m
+    -
+    namespace:loadsim_requests:rate5m offset 1d
   )[1d:5m] offset 1d
 )
 ```
 
-The context is the time of day. The average of the last 30 minutes is compared with the same 30 minutes yesterday. Both windows have the same length, so the ramps in the morning and evening do not cause a gap every day. The gap is relative, because the load differs strongly by time of day. The standard deviation of the gap comes from the day before, so a long anomaly does not hide itself.
+The context is the time of day. The current request rate is compared with the rate at the same time yesterday. Yesterday is the forecast for today, so on a normal day the gap is 0 on average and the mean drops out of the formula. The standard deviation of the gap comes from the day before, so a long anomaly does not hide itself.
 
 **Collective anomaly (Trend)**
 
